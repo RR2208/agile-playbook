@@ -1,14 +1,14 @@
 ---
-import { topicSlug } from '../site';
+import { topicSlug, url } from '../site';
 const { post } = Astro.props;
 const d = post.data;
 ---
 
 <li class="card">
-  <h3><a href={`/posts/${post.id}/`}>{d.title}</a></h3>
+  <h3><a href={url(`/posts/${post.id}/`)}>{d.title}</a></h3>
   <p class="meta">
     {d.date.toLocaleDateString('en-GB', { year: 'numeric', month: 'short', day: 'numeric' })} ·
-    <a class="tag" href={`/topics/${topicSlug(d.topic)}/`}>{d.topic}</a>
+    <a class="tag" href={url(`/topics/${topicSlug(d.topic)}/`)}>{d.topic}</a>
   </p>
   <p>{d.description}</p>
 </li>

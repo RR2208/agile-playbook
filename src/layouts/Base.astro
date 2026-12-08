@@ -1,5 +1,5 @@
 ---
-import { SITE, TOPICS, topicSlug } from '../site';
+import { SITE, TOPICS, topicSlug, url } from '../site';
 import '../styles/global.css';
 
 interface Props {
@@ -14,17 +14,17 @@ const pageTitle = title ? `${title} · ${SITE.title}` : SITE.title;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
     <meta name="description" content={description} />
     <title>{pageTitle}</title>
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="/">{SITE.title}</a>
+      <a class="brand" href={url('/')}>{SITE.title}</a>
       <nav>
-        <a href="/posts/">Library</a>
-        <a href="/topics/">Topics</a>
-        <a href="/about/">About</a>
+        <a href={url('/posts/')}>Library</a>
+        <a href={url('/topics/')}>Topics</a>
+        <a href={url('/about/')}>About</a>
       </nav>
     </header>
     <main>
@@ -32,7 +32,7 @@ const pageTitle = title ? `${title} · ${SITE.title}` : SITE.title;
     </main>
     <footer class="site-footer">
       <p>© {new Date().getFullYear()} {SITE.author}. Topics:
-        {TOPICS.map((t, i) => (<><a href={`/topics/${topicSlug(t)}/`}>{t}</a>{i < TOPICS.length - 1 ? ' · ' : ''}</>))}
+        {TOPICS.map((t, i) => (<><a href={url(`/topics/${topicSlug(t)}/`)}>{t}</a>{i < TOPICS.length - 1 ? ' · ' : ''}</>))}
       </p>
     </footer>
   </body>

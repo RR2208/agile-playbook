@@ -48,6 +48,14 @@ Edit `src/site.ts` (name, tagline, author, topic list). If you add a topic, also
 | `src/styles/global.css` | Colours and fonts |
 | `public/` | Images and icons served as they are |
 
+## Publishing
+
+The site deploys to GitHub Pages automatically every time you push to `main`
+(see `.github/workflows/deploy.yml`). Live address: https://rr2208.github.io/agile-playbook/
+
+When you write links between pages, use the `url()` helper from `src/site.ts`, for example
+`href={url('/about/')}`, so they keep working under `/agile-playbook/`.
+
 ## Roadmap
 
 - [x] Sprint 1: site skeleton, home, About, library, topics, sample posts

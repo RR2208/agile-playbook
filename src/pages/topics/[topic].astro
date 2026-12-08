@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PostCard from '../../components/PostCard.astro';
-import { TOPICS, topicSlug } from '../../site';
+import { TOPICS, topicSlug, url } from '../../site';
 
 export function getStaticPaths() {
   return TOPICS.map((t) => ({ params: { topic: topicSlug(t) }, props: { name: t } }));
@@ -20,5 +20,5 @@ const posts = (await getCollection('posts', (p) => !p.data.draft && p.data.topic
       {posts.map((post) => <PostCard post={post} />)}
     </ul>
   )}
-  <p><a href="/topics/">← All topics</a></p>
+  <p><a href={url('/topics/')}>← All topics</a></p>
 </Base>

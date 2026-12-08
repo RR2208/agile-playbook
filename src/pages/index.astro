@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PostCard from '../components/PostCard.astro';
-import { SITE } from '../site';
+import { SITE, url } from '../site';
 
 const posts = (await getCollection('posts', (p) => !p.data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
@@ -20,5 +20,5 @@ const latest = posts.slice(0, 5);
   <ul class="cards">
     {latest.map((post) => <PostCard post={post} />)}
   </ul>
-  <p><a href="/posts/">Browse the full library →</a></p>
+  <p><a href={url('/posts/')}>Browse the full library →</a></p>
 </Base>
