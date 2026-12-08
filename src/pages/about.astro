@@ -3,15 +3,51 @@ import Base from '../layouts/Base.astro';
 import { SITE } from '../site';
 ---
 
-<Base title="About">
+<Base title="About" description={`About ${SITE.author}: Agile coach with 18+ years across software testing, product management and Agile delivery.`}>
   <h1>About</h1>
+  <p class="lead">
+    I'm {SITE.author}. I help teams make Agile practical and outcome-focused, not just a set of ceremonies.
+  </p>
+
+  <h2>Background</h2>
   <p>
-    I'm {SITE.author}, an agile coach. I help teams deliver value, learn quickly and enjoy the work.
+    I bring over 18 years of experience across software testing, product management and Agile delivery.
+    I have worked extensively with software development teams, helping them adopt and continuously
+    improve Agile ways of working.
   </p>
   <p>
-    <em>Replace this text with your own story: your background, who you help,
-    and what readers will find here.</em>
+    My experience includes coaching Scrum teams, supporting Product Owners, facilitating Agile ceremonies,
+    improving backlog management, strengthening team collaboration, and driving continuous improvement
+    using Scrum and Kanban practices. I have worked with cross-functional and geographically distributed
+    teams in enterprise software and product development environments.
   </p>
+
+  <h2>Who I help</h2>
+  <ul>
+    <li>Scrum Masters and aspiring Agile Coaches who want to strengthen their coaching skills</li>
+    <li>Development teams moving towards effective Agile ways of working</li>
+    <li>Product Owners improving backlog management, prioritisation and delivery</li>
+    <li>Engineering leaders seeking better collaboration, transparency and predictable delivery</li>
+    <li>Organisations that want Agile to be practical and outcome-focused rather than just following ceremonies</li>
+  </ul>
+
+  <h2>My approach</h2>
+  <p>
+    Agile is not about following processes or conducting ceremonies. It's about building empowered teams
+    that collaborate, take ownership and continuously improve.
+  </p>
+  <p>
+    My coaching focuses on practical problem-solving, transparency, trust and continuous learning.
+    Processes should be enablers, not blockers. My goal is to help teams understand the purpose behind
+    Agile practices and apply them in ways that deliver meaningful business outcomes.
+  </p>
+
   <h2>Get in touch</h2>
-  <p>Add your LinkedIn link or contact method here.</p>
+  <p>
+    Connect with me on <a href={SITE.linkedin} rel="noopener">LinkedIn</a>.
+  </p>
+
+  <p class="meta">
+    The views on this site are my own, shared as personal professional perspectives.
+  </p>
 </Base>

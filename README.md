@@ -31,12 +31,12 @@ topic: Scrum
 ---
 ```
 
-`topic` must be one of: Scrum, Kanban, Retrospectives, Coaching, Facilitation.
+`topic` must be one of the topics listed in `src/site.ts` (currently: Agile Mindset, Metrics, Product Ownership).
 To hide a post while you are still writing it, add `draft: true`.
 
 ## Change the site name and topics
 
-Edit `src/site.ts` (name, tagline, author, topic list). If you add a topic, also add it to the list in `src/content.config.ts`.
+Edit `src/site.ts` (name, tagline, author, LinkedIn link, topic list). To add a topic, add its name to the `TOPICS` list there; nothing else needs changing.
 
 ## Where things live
 
@@ -58,7 +58,7 @@ When you write links between pages, use the `url()` helper from `src/site.ts`, f
 
 ## Roadmap
 
-- [x] Sprint 1: site skeleton, home, About, library, topics, sample posts
+- [x] Sprint 1: site skeleton, home, About, library, topics, first posts
 - [ ] Sprint 2: publish to GitHub Pages, write 3 to 5 real posts
 - [ ] Sprint 3: search (Pagefind), downloadable templates, newsletter signup
 - [ ] Sprint 4: SEO basics, analytics, launch post
