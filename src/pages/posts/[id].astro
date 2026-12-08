@@ -1,0 +1,26 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { topicSlug } from '../../site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', (p) => !p.data.draft);
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+---
+
+<Base title={d.title} description={d.description}>
+  <article>
+    <h1>{d.title}</h1>
+    <p class="meta">
+      {d.date.toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' })} ·
+      <a class="tag" href={`/topics/${topicSlug(d.topic)}/`}>{d.topic}</a>
+    </p>
+    <Content />
+  </article>
+  <p><a href="/posts/">← Back to the library</a></p>
+</Base>

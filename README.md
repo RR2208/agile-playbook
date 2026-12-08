@@ -1,0 +1,56 @@
+# Coach's Compass
+
+A personal knowledge hub for an agile coach: articles, playbooks and templates, built with [Astro](https://astro.build) and written in Markdown.
+
+## Run it on your computer
+
+You need Node.js (LTS). In a terminal, in this folder:
+
+```
+npm install      # first time only
+npm run dev      # starts the site at http://localhost:4321
+```
+
+Press `Ctrl+C` to stop it. To check the production build:
+
+```
+npm run build
+```
+
+## Add a new post
+
+1. Create a file in `src/content/posts/`, for example `my-new-post.md`. The file name becomes the web address.
+2. Start it with this block, then write in Markdown below it:
+
+```
+---
+title: 'Your title'
+description: One sentence that appears on cards and in search results.
+date: 2026-12-10
+topic: Scrum
+---
+```
+
+`topic` must be one of: Scrum, Kanban, Retrospectives, Coaching, Facilitation.
+To hide a post while you are still writing it, add `draft: true`.
+
+## Change the site name and topics
+
+Edit `src/site.ts` (name, tagline, author, topic list). If you add a topic, also add it to the list in `src/content.config.ts`.
+
+## Where things live
+
+| Folder or file | Purpose |
+| --- | --- |
+| `src/content/posts/` | Your posts (Markdown) |
+| `src/pages/` | The pages of the site (home, about, library, topics) |
+| `src/layouts/Base.astro` | The shared header and footer |
+| `src/styles/global.css` | Colours and fonts |
+| `public/` | Images and icons served as they are |
+
+## Roadmap
+
+- [x] Sprint 1: site skeleton, home, About, library, topics, sample posts
+- [ ] Sprint 2: publish to GitHub Pages, write 3 to 5 real posts
+- [ ] Sprint 3: search (Pagefind), downloadable templates, newsletter signup
+- [ ] Sprint 4: SEO basics, analytics, launch post

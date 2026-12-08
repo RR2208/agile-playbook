@@ -1,0 +1,20 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { TOPICS, topicSlug } from '../../site';
+
+const posts = await getCollection('posts', (p) => !p.data.draft);
+const count = (t: string) => posts.filter((p) => p.data.topic === t).length;
+---
+
+<Base title="Topics">
+  <h1>Topics</h1>
+  <ul class="cards">
+    {TOPICS.map((t) => (
+      <li class="card">
+        <h3><a href={`/topics/${topicSlug(t)}/`}>{t}</a></h3>
+        <p>{count(t)} {count(t) === 1 ? 'post' : 'posts'}</p>
+      </li>
+    ))}
+  </ul>
+</Base>
