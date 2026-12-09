@@ -4,22 +4,173 @@ import Base from '../layouts/Base.astro';
 import PostCard from '../components/PostCard.astro';
 import { SITE, url } from '../site';
 
-const posts = (await getCollection('posts', (p) => !p.data.draft))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-const latest = posts.slice(0, 5);
+const posts = (await getCollection('posts', (p) => !p.data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const slugFor = (id: string) => url(`/posts/${id}/`);
+
+// Chart bars for the "flow" scene (decorative)
+const bars = [90, 140, 110, 170, 130, 200, 150, 120, 95, 70];
+const nodes = [
+  { x: 400, y: 146, label: 'Discover', dx: 0, dy: -22, anchor: 'middle' },
+  { x: 654, y: 400, label: 'Plan', dx: 24, dy: 5, anchor: 'start' },
+  { x: 400, y: 654, label: 'Deliver', dx: 0, dy: 36, anchor: 'middle' },
+  { x: 146, y: 400, label: 'Learn', dx: -24, dy: 5, anchor: 'end' },
+];
+const cards = [0, 1, 2, 3];
 ---
 
-<Base>
-  <h1>{SITE.title}</h1>
-  <p class="lead">{SITE.tagline}</p>
-  <p>
-    Insights from {SITE.author}, an Agile coach with 18+ years in software testing, product management
-    and Agile delivery. Practical ideas on Scrum, Kanban, metrics and backlog health that you can try
-    with your team this week.
-  </p>
-  <h2>Latest</h2>
-  <ul class="cards">
-    {latest.map((post) => <PostCard post={post} />)}
-  </ul>
-  <p><a href={url('/posts/')}>Browse the full library →</a></p>
+<Base home description={SITE.tagline}>
+  <!-- Fixed stage: one object that changes with every scene (see src/scripts/home.ts) -->
+  <div class="stage" aria-hidden="true">
+    <svg class="stage-svg" viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg" focusable="false">
+      <g id="layer-loop" class="layer">
+        <g id="ring" style="transform-origin:400px 400px">
+          <g class="ring-spin">
+            <circle class="dot-line" cx="400" cy="400" r="262"></circle>
+            <circle class="dot-line" cx="400" cy="400" r="246"></circle>
+          </g>
+          <circle class="thin draw" cx="400" cy="400" r="200" pathLength="1"></circle>
+          <g>
+            <rect class="handle" x="394" y="104" width="12" height="12"></rect>
+            <rect class="handle" x="394" y="684" width="12" height="12"></rect>
+            <rect class="handle" x="104" y="394" width="12" height="12"></rect>
+            <rect class="handle" x="684" y="394" width="12" height="12"></rect>
+          </g>
+        </g>
+        <line class="guide draw" x1="70" y1="400" x2="730" y2="400" pathLength="1"></line>
+        <line class="guide draw" x1="400" y1="70" x2="400" y2="730" pathLength="1"></line>
+        {nodes.map((n) => (
+          <>
+            <circle class="node" cx={n.x} cy={n.y} r="11"></circle>
+            <text x={n.x + n.dx} y={n.y + n.dy} text-anchor={n.anchor}>{n.label}</text>
+          </>
+        ))}
+        <text x="400" y="406" text-anchor="middle" class="amber">Value</text>
+      </g>
+
+      <g id="layer-flow" class="layer" style="opacity:0;transform-origin:400px 560px">
+        <line class="axis" x1="170" y1="560" x2="630" y2="560"></line>
+        {bars.map((h, i) => <rect class={`bar${i === 5 ? ' hot' : ''}`} x={190 + i * 42} y={560 - h} width="26" height={h} rx="3"></rect>)}
+        <polyline class="trend" points={bars.map((h, i) => `${203 + i * 42},${560 - h - 14}`).join(' ')}></polyline>
+        <text x="170" y="596">Cycle time, days</text>
+        <text x="630" y="650" text-anchor="end" class="amber">Cycle time = WIP ÷ throughput</text>
+      </g>
+
+      <g id="layer-cards" class="layer" style="opacity:0">
+        {cards.map((i) => (
+          <g class={`card${i === 3 ? ' top' : ''}`} style="transform-origin:400px 400px">
+            <rect class="card-bg" x="250" y="300" width="300" height="200" rx="16"></rect>
+            <rect class="box" x="276" y="330" width="18" height="18" rx="4"></rect>
+            <rect class="line" x="306" y="334" width="190" height="10" rx="5"></rect>
+            <rect class="box" x="276" y="366" width="18" height="18" rx="4"></rect>
+            <rect class="line" x="306" y="370" width="150" height="10" rx="5"></rect>
+            <rect class="box" x="276" y="402" width="18" height="18" rx="4"></rect>
+            <rect class="line" x="306" y="406" width="210" height="10" rx="5"></rect>
+            {i === 3 && (
+              <>
+                <path class="tick" d="M279 339 l5 6 l8 -11"></path>
+                <path class="tick" d="M279 375 l5 6 l8 -11"></path>
+                <path class="tick" d="M279 411 l5 6 l8 -11"></path>
+                <text x="276" y="474" class="amber">Ready for planning</text>
+              </>
+            )}
+          </g>
+        ))}
+      </g>
+    </svg>
+  </div>
+
+  <section class="scene hero" aria-labelledby="h-hero">
+    <div class="scene-inner">
+      <div class="hero-copy">
+        <p class="eyebrow mono">Agile coaching · playbooks · field notes</p>
+        <h1 id="h-hero" class="display" data-reveal>Agile is not a calendar invite.</h1>
+        <p class="lede">Practical Agile for teams that want outcomes, not ceremonies. By {SITE.author}.</p>
+        <a class="cue mono" href="#ceremonies">Scroll to continue ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="ceremonies" aria-labelledby="h-1">
+    <div class="scene-inner">
+      <div class="panel">
+        <p class="eyebrow mono">01 · Ceremonies</p>
+        <h2 id="h-1" data-reveal>Ceremonies are a means, not the goal.</h2>
+        <p>Standups, planning, reviews and retrospectives each exist to solve a specific problem. When the team forgets the problem, the meeting becomes a ritual.</p>
+        <a class="more" href={slugFor('agile-is-not-about-ceremonies')}>Read the article →</a>
+        <div class="panel-foot mono"><span>Purpose before process</span><span>Agile mindset</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" aria-labelledby="h-2">
+    <div class="scene-inner">
+      <div class="panel">
+        <p class="eyebrow mono">02 · Metrics</p>
+        <h2 id="h-2" data-reveal>Measure the system, not the people.</h2>
+        <p>Predictability, velocity, spillover, cycle time and backlog health should start conversations about flow, never rank individuals.</p>
+        <a class="more" href={slugFor('are-your-agile-metrics-helping')}>Read the article →</a>
+        <div class="panel-foot mono"><span>Questions, not scorecards</span><span>Metrics</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" aria-labelledby="h-3">
+    <div class="scene-inner">
+      <div class="panel">
+        <p class="eyebrow mono">03 · Backlog</p>
+        <h2 id="h-3" data-reveal>Ready before the Sprint.</h2>
+        <p>Clear acceptance criteria, an ordered backlog and a Product Owner in the conversation turn Sprint Planning into a plan, not a decoding session.</p>
+        <a class="more" href={slugFor('backlog-refinement-ready-stories')}>Read the article →</a>
+        <div class="panel-foot mono"><span>Small, clear, testable</span><span>Product ownership</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="solid">
+    <section class="section" aria-labelledby="h-lab">
+      <p class="eyebrow mono">Try it</p>
+      <h2 id="h-lab">More in progress, slower to done.</h2>
+      <div class="lab">
+        <p style="color:var(--muted);max-width:46ch;margin:0">
+          Little's Law links three flow measures. If a team finishes about 2 items a week, every extra item in progress
+          adds waiting time to all of them. Drag the slider to see why limiting work in progress speeds teams up.
+        </p>
+        <div class="lab-box">
+          <label class="mono" for="wip">Items in progress: <strong id="wip-n">6</strong></label>
+          <input id="wip" type="range" min="1" max="12" value="6" />
+          <div class="dots" id="wip-dots" aria-hidden="true"></div>
+          <div class="big-num" id="wip-ct" aria-live="polite">3.0 weeks</div>
+          <p class="mono formula">Average cycle time = WIP ÷ throughput (2 items per week)</p>
+          <noscript><p>With 6 items in progress and 2 finished per week, the average item takes 3 weeks.</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="h-lib" style="padding-bottom:0">
+      <p class="eyebrow mono">Library</p>
+      <h2 id="h-lib">Latest writing</h2>
+    </section>
+    <div class="gallery-wrap">
+      <ul class="gallery" tabindex="0" aria-label="Latest articles">
+        {posts.map((post) => <PostCard post={post} />)}
+      </ul>
+    </div>
+    <p class="section" style="padding-top:0;text-align:center"><a class="mono" href={url('/posts/')}>Browse the full library →</a></p>
+
+    <section class="section" aria-labelledby="h-about">
+      <p class="eyebrow mono">About</p>
+      <h2 id="h-about">18+ years. Practical, not ceremonial.</h2>
+      <p>
+        I'm {SITE.author}, an Agile coach with experience across software testing, product management and Agile delivery.
+        I help Scrum teams, Product Owners and engineering leaders make Agile work in practice.
+      </p>
+      <p><a href={url('/about/')}>More about me →</a> · <a href={SITE.linkedin} rel="noopener">Connect on LinkedIn →</a></p>
+    </section>
+  </div>
 </Base>
+
+<script>
+  import '../scripts/home.ts';
+</script>

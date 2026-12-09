@@ -8,7 +8,7 @@ const posts = (await getCollection('posts', (p) => !p.data.draft))
 ---
 
 <Base title="Library">
-  <h1>Library</h1>
+  <h1 class="page-title">Library</h1>
   <ul class="cards">
     {posts.map((post) => <PostCard post={post} />)}
   </ul>

@@ -14,13 +14,27 @@ const d = post.data;
 ---
 
 <Base title={d.title} description={d.description}>
-  <article>
-    <h1>{d.title}</h1>
+  <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+  <article class="prose">
     <p class="meta">
       {d.date.toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' })} ·
       <a class="tag" href={url(`/topics/${topicSlug(d.topic)}/`)}>{d.topic}</a>
     </p>
+    <h1>{d.title}</h1>
     <Content />
   </article>
-  <p><a href={url('/posts/')}>← Back to the library</a></p>
+  <p><a class="mono" href={url('/posts/')}>← Back to the library</a></p>
 </Base>
+
+<script>
+  // Thin reading-progress bar along the top of the screen
+  const bar = document.getElementById('progress-bar');
+  if (bar && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const update = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+    };
+    addEventListener('scroll', update, { passive: true });
+    update();
+  }
+</script>

@@ -1,39 +1,97 @@
 ---
-import { SITE, TOPICS, topicSlug, url } from '../site';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/literata';
+import '@fontsource/dm-mono/400.css';
 import '../styles/global.css';
+import { SITE, TOPICS, topicSlug, url } from '../site';
 
 interface Props {
   title?: string;
   description?: string;
+  home?: boolean;
 }
-const { title, description = SITE.tagline } = Astro.props;
+const { title, description = SITE.tagline, home = false } = Astro.props;
 const pageTitle = title ? `${title} · ${SITE.title}` : SITE.title;
+const path = Astro.url.pathname;
+const links: [string, string][] = [
+  ['Library', '/posts/'],
+  ['Topics', '/topics/'],
+  ['About', '/about/'],
+];
+const isActive = (p: string) => path.startsWith(url(p));
 ---
 
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0e1311" />
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
     <meta name="description" content={description} />
     <title>{pageTitle}</title>
   </head>
-  <body>
-    <header class="site-header">
+  <body class:list={[{ 'is-home': home }]}>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="nav">
       <a class="brand" href={url('/')}>{SITE.title}</a>
-      <nav>
-        <a href={url('/posts/')}>Library</a>
-        <a href={url('/topics/')}>Topics</a>
-        <a href={url('/about/')}>About</a>
+      <nav class="nav-links" aria-label="Main">
+        {links.map(([label, p]) => (
+          <a class="roll" href={url(p)} aria-current={isActive(p) ? 'page' : undefined}>
+            <span data-text={label}>{label}</span>
+          </a>
+        ))}
       </nav>
+      <button class="menu-pill" id="menu-open" aria-expanded="false" aria-controls="menu">Menu</button>
     </header>
-    <main>
+    <div id="menu" class="menu-overlay" hidden>
+      <button class="menu-pill menu-close" id="menu-close" style="display:inline-block">Close</button>
+      <a href={url('/')}>Home</a>
+      {links.map(([label, p]) => <a href={url(p)}>{label}</a>)}
+    </div>
+
+    <main id="content" class:list={[{ wide: home }]}>
       <slot />
     </main>
+
     <footer class="site-footer">
-      <p>© {new Date().getFullYear()} {SITE.author}. Topics:
-        {TOPICS.map((t, i) => (<><a href={url(`/topics/${topicSlug(t)}/`)}>{t}</a>{i < TOPICS.length - 1 ? ' · ' : ''}</>))}
-      </p>
+      <div class="foot-grid">
+        <div>
+          <h2>{SITE.title}</h2>
+          <p>{SITE.tagline}</p>
+        </div>
+        <div>
+          <h2>Topics</h2>
+          <ul>
+            {TOPICS.map((t) => <li><a href={url(`/topics/${topicSlug(t)}/`)}>{t}</a></li>)}
+          </ul>
+        </div>
+        <div>
+          <h2>Connect</h2>
+          <ul>
+            <li><a href={SITE.linkedin} rel="noopener">LinkedIn</a></li>
+            <li><a href={url('/about/')}>About {SITE.author}</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine">© {new Date().getFullYear()} {SITE.author}. Views expressed here are my own personal professional perspectives.</p>
     </footer>
+
+    <script>
+      // Full-screen menu for small screens
+      const overlay = document.getElementById('menu');
+      const openBtn = document.getElementById('menu-open');
+      const closeBtn = document.getElementById('menu-close');
+      const setMenu = (open: boolean) => {
+        if (!overlay || !openBtn) return;
+        overlay.hidden = !open;
+        openBtn.setAttribute('aria-expanded', String(open));
+        document.body.classList.toggle('menu-open', open);
+        (open ? closeBtn : openBtn)?.focus();
+      };
+      openBtn?.addEventListener('click', () => setMenu(true));
+      closeBtn?.addEventListener('click', () => setMenu(false));
+      overlay?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && overlay && !overlay.hidden) setMenu(false); });
+    </script>
   </body>
 </html>
