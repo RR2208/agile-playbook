@@ -126,6 +126,24 @@ if (gallery) {
   [...gallery.children].forEach((c) => io.observe(c));
 }
 
+// ---------- 3b. YouTube: load the player only when the visitor clicks play ----------
+document.querySelectorAll<HTMLButtonElement>('.video-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const id = btn.dataset.video;
+    if (!id) return;
+    const frame = document.createElement('div');
+    frame.className = 'video-frame';
+    const iframe = document.createElement('iframe');
+    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
+    iframe.title = btn.dataset.title ?? 'YouTube video';
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    iframe.allowFullscreen = true;
+    frame.append(iframe);
+    btn.replaceWith(frame);
+    iframe.focus();
+  });
+});
+
 // ---------- 4. Little's Law widget ----------
 const wip = document.getElementById('wip') as HTMLInputElement | null;
 if (wip) {

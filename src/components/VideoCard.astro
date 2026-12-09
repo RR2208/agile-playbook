@@ -1,0 +1,26 @@
+---
+// A YouTube video that loads only when the visitor clicks play (better for privacy and speed).
+interface Props {
+  id: string;
+  title: string;
+  length: string;
+}
+const { id, title, length } = Astro.props;
+---
+
+<li class="video-card">
+  <button class="video-btn" type="button" data-video={id} data-title={title} aria-label={`Play video: ${title}`}>
+    <img
+      src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
+      alt=""
+      width="480"
+      height="360"
+      loading="lazy"
+      referrerpolicy="no-referrer"
+    />
+    <span class="play" aria-hidden="true">▶</span>
+    <span class="len mono">{length}</span>
+  </button>
+  <h3>{title}</h3>
+  <a class="mono" href={`https://www.youtube.com/watch?v=${id}`} rel="noopener">Watch on YouTube →</a>
+</li>

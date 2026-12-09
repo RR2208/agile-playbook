@@ -2,7 +2,8 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PostCard from '../components/PostCard.astro';
-import { SITE, url } from '../site';
+import VideoCard from '../components/VideoCard.astro';
+import { SITE, VIDEOS, url } from '../site';
 
 const posts = (await getCollection('posts', (p) => !p.data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
@@ -148,6 +149,16 @@ const cards = [0, 1, 2, 3];
       </div>
     </section>
 
+    <section class="section" aria-labelledby="h-watch">
+      <p class="eyebrow mono">Watch</p>
+      <h2 id="h-watch">Let's talk Agile on YouTube.</h2>
+      <p>Short, practical videos on coaching, Product Ownership and learning from real users.</p>
+      <ul class="videos">
+        {VIDEOS.map((v) => <VideoCard id={v.id} title={v.title} length={v.length} />)}
+      </ul>
+      <p><a class="mono" href={SITE.youtube} rel="noopener">Subscribe on YouTube →</a></p>
+    </section>
+
     <section class="section" aria-labelledby="h-lib" style="padding-bottom:0">
       <p class="eyebrow mono">Library</p>
       <h2 id="h-lib">Latest writing</h2>
@@ -166,7 +177,7 @@ const cards = [0, 1, 2, 3];
         I'm {SITE.author}, an Agile coach with experience across software testing, product management and Agile delivery.
         I help Scrum teams, Product Owners and engineering leaders make Agile work in practice.
       </p>
-      <p><a href={url('/about/')}>More about me →</a> · <a href={SITE.linkedin} rel="noopener">Connect on LinkedIn →</a></p>
+      <p><a href={url('/about/')}>More about me →</a> · <a href={SITE.linkedin} rel="noopener">Connect on LinkedIn →</a> · <a href={SITE.youtube} rel="noopener">YouTube →</a></p>
     </section>
   </div>
 </Base>

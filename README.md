@@ -1,6 +1,6 @@
-# Coach's Compass
+# Let's Talk Agile
 
-A personal knowledge hub for an agile coach: articles, playbooks and templates, built with [Astro](https://astro.build) and written in Markdown.
+A personal knowledge hub for an agile coach: articles, playbooks, templates and videos, built with [Astro](https://astro.build) and written in Markdown.
 
 ## Run it on your computer
 
@@ -33,6 +33,10 @@ topic: Scrum
 
 `topic` must be one of the topics listed in `src/site.ts` (currently: Agile Mindset, Metrics, Product Ownership).
 To hide a post while you are still writing it, add `draft: true`.
+
+## Add a YouTube video
+
+Open `src/site.ts` and add a line to the `VIDEOS` list. The ID is the part after `watch?v=` in the video's address. The thumbnail loads from YouTube automatically, and the video only loads when a visitor clicks play.
 
 ## Change the site name and topics
 
